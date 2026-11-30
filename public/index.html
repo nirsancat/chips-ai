@@ -1,112 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chips AI — The Art of Eloquent Conversation</title>
-
+    <meta name="theme-color" content="#101114">
+    <title>Chips AI — A Collection of Personalities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
+<body data-theme="chips">
     <div class="app">
-
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">♛</div>
-                <div>
-                    <h1>CHIPS AI</h1>
-                    <p>THE ART OF ELOQUENT CONVERSATION</p>
-                </div>
-            </div>
-
-            <button class="new-chat" id="newChatButton">
-                <span>＋</span> New Conversation
+        <aside class="sidebar" id="sidebar">
+            <button class="brand" id="homeButton" aria-label="Return to model selection">
+                <span class="brand-icon">♛</span>
+                <span class="brand-copy"><strong>CHIPS AI</strong><small>THE PERSONALITY COLLECTION</small></span>
             </button>
 
-            <div class="sidebar-bottom">
-                <div class="sidebar-note">
-                    <span>✦</span>
-                    A mind of knowledge,<br>
-                    a tongue of eloquence.
+            <button class="new-chat" id="newChatButton"><span>＋</span> New Conversation</button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">YOUR PERSONALITIES</p>
+                <nav class="model-nav" id="modelNav" aria-label="AI personalities"></nav>
+            </div>
+
+            <div class="sidebar-section history-section">
+                <div class="history-heading-row">
+                    <p class="sidebar-heading">RECENT CONVERSATIONS</p>
+                    <button class="text-button" id="clearHistoryButton" title="Clear saved conversations">Clear</button>
                 </div>
-                <p class="version">CHIPS AI · VERSION 1.0</p>
+                <div class="chat-list" id="chatList"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note"><span>✦</span><p>A different mind for<br>every occasion.</p></div>
+                <p class="version">CHIPS AI · VERSION 2.0</p>
             </div>
         </aside>
 
         <main class="main">
             <header class="topbar">
-                <div class="topbar-title">The Royal Chamber</div>
-                <div class="status">
-                    <span class="status-dot"></span>
-                    At thy service
-                </div>
+                <div class="topbar-title" id="topbarTitle">The Personality Collection</div>
+                <div class="status"><span class="status-dot"></span><span id="statusText">Five minds. One platform.</span></div>
             </header>
 
-            <section class="chat-area" id="chatArea">
-
-                <div class="welcome" id="welcomeScreen">
-                    <div class="welcome-crest">♛</div>
-
-                    <p class="eyebrow">A NEW AGE OF CONVERSATION</p>
-
-                    <h2>Good morrow,<br><em>noble soul.</em></h2>
-
-                    <p class="welcome-description">
-                        Pray, what knowledge dost thou seek?
-                        I stand ready to assist thee with wisdom,
-                        eloquence, and the finest discourse.
-                    </p>
-
-                    <div class="suggestions">
-                        <button class="suggestion" data-prompt="Explain the mysteries of the universe.">
-                            <span>✧</span>
-                            Explain the mysteries of the universe
-                        </button>
-
-                        <button class="suggestion" data-prompt="Teach me something fascinating about history.">
-                            <span>✧</span>
-                            Teach me something fascinating
-                        </button>
-
-                        <button class="suggestion" data-prompt="What are the greatest inventions of mankind?">
-                            <span>✧</span>
-                            Discuss the greatest inventions
-                        </button>
-                    </div>
+            <section class="landing-area" id="landingScreen">
+                <div class="landing-intro">
+                    <div class="landing-crest">♛</div>
+                    <p class="eyebrow">WELCOME TO A NEW KIND OF AI</p>
+                    <h1>One platform.<br><em>Five personalities.</em></h1>
+                    <p class="landing-description">Some are helpful. Some are questionable. One has absolutely nothing useful to say. Choose your companion wisely.</p>
                 </div>
-
-                <div id="messages" class="messages"></div>
-
+                <div class="model-grid" id="landingModels">
+                    <button class="model-card chips-card" data-model="chips">
+                        <span class="card-symbol">♛</span><span class="card-tag">THE ORIGINAL</span>
+                        <strong>Chips AI</strong><span class="card-description">An excessively eloquent British academic. A simple answer is apparently never enough.</span>
+                        <span class="card-action">Enter the Royal Chamber <span>→</span></span>
+                    </button>
+                    <button class="model-card goldfish-card" data-model="goldfish">
+                        <span class="card-symbol">🐟</span><span class="card-tag">THE SCOTTISH CRITIC</span>
+                        <strong>Goldfish AI</strong><span class="card-description">Judgemental, unmistakably Scottish, and liable to forget what you said five seconds ago.</span>
+                        <span class="card-action">Meet Goldfish <span>→</span></span>
+                    </button>
+                    <button class="model-card kaugummi-card" data-model="kaugummi">
+                        <span class="card-symbol">🍬</span><span class="card-tag">A VERY LIMITED SERVICE</span>
+                        <strong>Kaugummi AI</strong><span class="card-description">A remarkably focused intelligence with precisely one thing to tell you.</span>
+                        <span class="card-action">I suppose <span>→</span></span>
+                    </button>
+                    <button class="model-card traumaterror-card" data-model="traumaterror">
+                        <span class="card-symbol">💀</span><span class="card-tag">THE NON SEQUITUR</span>
+                        <strong>Traumaterror AI</strong><span class="card-description">You ask a question. It answers something else. Nobody knows why.</span>
+                        <span class="card-action">Embrace confusion <span>→</span></span>
+                    </button>
+                    <button class="model-card chair-card" data-model="chair">
+                        <span class="card-symbol">🪑</span><span class="card-tag">OUT OF BREATH</span>
+                        <strong>Chair AI</strong><span class="card-description">Harsh, judgemental, and perpetually pausing to catch its breath.</span>
+                        <span class="card-action">Take a seat <span>→</span></span>
+                    </button>
+                </div>
+                <p class="landing-footnote">You can switch personalities whenever you like. Your conversations stay separate.</p>
             </section>
 
-            <footer class="composer-area">
+            <section class="chat-area hidden" id="chatArea">
+                <div class="chat-welcome" id="chatWelcome">
+                    <div class="chat-welcome-icon" id="chatWelcomeIcon">♛</div>
+                    <p class="eyebrow" id="chatWelcomeEyebrow">THE ROYAL CHAMBER</p>
+                    <h2 id="chatWelcomeTitle">Good morrow,<br><em>noble soul.</em></h2>
+                    <p class="chat-welcome-description" id="chatWelcomeDescription">Pray, what knowledge dost thou seek? I stand ready to assist thee with wisdom, eloquence, and the finest discourse.</p>
+                    <div class="suggestions" id="suggestions">
+                        <button class="suggestion" data-prompt="Explain the mysteries of the universe."><span>✧</span> Explain the mysteries of the universe</button>
+                        <button class="suggestion" data-prompt="Teach me something fascinating about history."><span>✧</span> Teach me something fascinating about history</button>
+                        <button class="suggestion" data-prompt="What are the greatest inventions of mankind?"><span>✧</span> Discuss the greatest inventions</button>
+                    </div>
+                </div>
+                <div id="messages" class="messages"></div>
+            </section>
+
+            <footer class="composer-area hidden" id="composerArea">
                 <form id="messageForm" class="composer">
-                    <textarea
-                        id="messageInput"
-                        placeholder="Speak thy mind..."
-                        rows="1"
-                        maxlength="4000"
-                    ></textarea>
-
-                    <button type="submit" id="sendButton" aria-label="Send message">
-                        ↑
-                    </button>
+                    <textarea id="messageInput" placeholder="Speak thy mind..." rows="1" maxlength="4000" aria-label="Your message"></textarea>
+                    <button type="submit" id="sendButton" aria-label="Send message">↑</button>
                 </form>
-
-                <p class="disclaimer">
-                    Chips AI may occasionally err. Exercise thy judgement.
-                </p>
+                <p class="disclaimer" id="disclaimer">Chips AI may occasionally err. Exercise thy judgement.</p>
             </footer>
         </main>
-
     </div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
