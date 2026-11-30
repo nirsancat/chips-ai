@@ -237,10 +237,7 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
                     model: "openrouter/free",
                     messages,
                     stream: false,
-                    max_tokens: 1200,
-                    reasoning: {
-                        enabled: false
-                    }
+                    max_tokens: 2500
                 }),
                 signal: AbortSignal.timeout(120000)
             }
@@ -280,7 +277,8 @@ app.post("/api/chat", chatLimiter, async (req, res) => {
         const result = await upstreamResponse.json();
 
         const choice = result.choices?.[0];
-        const rawContent = choice?.message?.content;
+        const assistantMessage = choice?.message;
+        const rawContent = assistantMessage?.content;
 
         let reply = "";
 
